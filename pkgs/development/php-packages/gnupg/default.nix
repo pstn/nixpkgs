@@ -1,11 +1,11 @@
-{
-  buildPecl,
-  lib,
-  gpgme,
-  file,
-  gnupg,
-  php,
-  fetchFromGitHub,
+{ buildPecl
+, lib
+, gpgme
+, file
+, gnupg
+, php
+, fetchFromGitHub
+,
 }:
 
 let
@@ -22,6 +22,8 @@ buildPecl {
     fetchSubmodules = true;
     hash = "sha256-kEc0883sYgmAf1mkH0zRjHzUASnZgQvdYE6VzT5X2RI=";
   };
+
+  patches = [ ./gnupg_oo_sign_clear_test.patch ];
 
   buildInputs = [ gpgme ];
   nativeCheckInputs = [ gnupg ];
